@@ -1,7 +1,7 @@
 # Pairing-based Functional Encryption Library (LibPFE)
 
 [![LibPFE CI](https://github.com/WeiqiNs/LibPFE/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/WeiqiNs/LibPFE/actions/workflows/ci.yml)
-[![codecov](https://codecov.io/gh/WeiqiNs/LibPFE/graph/badge.svg?token=RQ5Z4BVJ6W)](https://codecov.io/gh/WeiqiNs/LibPFE)
+[![codecov](https://codecov.io/gh/WeiqiNs/LibPFE/graph/badge.svg)](https://codecov.io/gh/WeiqiNs/LibPFE)
 
 Functional encryption lets the holder of a key learn one function of encrypted data, such as an inner product, and
 nothing else. LibPFE is a header-only C++20 library of eight published pairing-based schemes, six function-hiding
