@@ -49,6 +49,12 @@ struct Kim{
     }
 };
 
+// The smallest dimension a scheme's setup accepts.
+template <class Scheme>
+inline constexpr std::size_t kMinDimension = 1;
+template <class C>
+inline constexpr std::size_t kMinDimension<Kim<C>> = 2;
+
 template <class C>
 struct Lin{
     static constexpr std::string_view name = "Lin";

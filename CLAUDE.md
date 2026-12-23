@@ -71,7 +71,7 @@ the same construction and test cases.
 
 - `dec` returns `std::nullopt` when the result lies outside the searched range; pinned by
   `DecryptsInnerProductsExactlyWithinTheRange` and `DecryptsQuadraticFormsExactlyWithinTheRange`.
-- Every bad shape throws `rbp::ShapeError`: `setup(0)` via `detail::require_dimension`, wrong-length IPFE inputs and
+- Every bad shape throws `rbp::ShapeError`: `setup(0)` via `detail::require_dimension`, `KIM::setup(1)`, wrong-length IPFE inputs and
   QFE keys via LibRBP arithmetic, wrong-length QFE `enc` inputs via `QFE::detail::masked`, and a QFE ciphertext missing
   a G2 point via `QFE::detail::add_bilinear`. Pinned by `RejectsDimensionsBelowOne`, `RejectsVectorsOfTheWrongLength`,
   `RejectsCiphertextsOfAnotherDimension`, `RejectsInputsOfTheWrongShape` and `RejectsCiphertextsMissingAPoint`.

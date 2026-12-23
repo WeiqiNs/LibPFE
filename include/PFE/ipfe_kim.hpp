@@ -36,7 +36,8 @@ namespace IPFE::KIM{
 
     template <class C>
     [[nodiscard]] Msk<C> setup(const std::size_t size){
-        IPFE::detail::require_dimension(size);
+        // A 1x1 matrix cancels against its own determinant: ciphertexts become (g^beta, g^(beta*x)), which hides nothing.
+        if (size < 2) throw rbp::ShapeError("Kim et al. setup needs a dimension of at least 2");
         auto b = rbp::Matrix<C>::random(size, size);
         auto [inverse, det] = b.inverse_with_determinant();
         return {det, std::move(b), (inverse * det).transpose()};
