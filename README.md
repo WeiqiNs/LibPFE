@@ -71,8 +71,8 @@ Every scheme has `setup`, `keygen`, `enc`, `prepare` and `dec`. `dec` returns `s
 outside the searched range. Bishop et al. and Kim et al. take the range directly; the others share one
 `rbp::DlogTable` across decryptions.
 
-The security proofs assume an asymmetric (type 3) pairing, so on the symmetric SS1536 the schemes run but none of
-the proofs apply (SXDH is false there).
+On the symmetric SS1536, DDH is easy and SXDH false, so Bishop et al., Lin, and Kim, Kim and Seo run there but lose
+their security proofs.
 
 ## Build and test
 
