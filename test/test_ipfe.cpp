@@ -34,15 +34,21 @@ TYPED_TEST(InnerProductTest, DecryptsOneCiphertextUnderManyKeys){
     EXPECT_EQ(decrypt(keygen(msk, IntVec{1, 1, 1, 1}), ct), 26);
 }
 
-TYPED_TEST(InnerProductTest, HandlesVectorsOfLengthOne){
-    const auto msk = TypeParam::setup(1);
+TYPED_TEST(InnerProductTest, HandlesTheShortestVectors){
+    constexpr auto n = kMinDimension<TypeParam>;
+    const auto msk = TypeParam::setup(n);
     const auto decrypt = TypeParam::decryptor(msk, -100, 100);
 
-    EXPECT_EQ(decrypt(keygen(msk, IntVec{-3}), enc(msk, IntVec{7})), -21);
+    IntVec function(n), message(n);
+    function[0] = -3;
+    message[0] = 7;
+
+    EXPECT_EQ(decrypt(keygen(msk, function), enc(msk, message)), -21);
 }
 
-TYPED_TEST(InnerProductTest, RejectsDimensionsBelowOne){
+TYPED_TEST(InnerProductTest, RejectsDimensionsBelowTheMinimum){
     EXPECT_THROW((void)TypeParam::setup(0), rbp::ShapeError);
+    EXPECT_THROW((void)TypeParam::setup(kMinDimension<TypeParam> - 1), rbp::ShapeError);
 }
 
 TYPED_TEST(InnerProductTest, RejectsVectorsOfTheWrongLength){
