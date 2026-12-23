@@ -23,12 +23,11 @@ const auto result = IPFE::OPT::dec(table, sk, ct);
 
 ## What functional encryption is for
 
-In ordinary encryption a key decrypts everything or nothing. In functional encryption the holder of the master key
-issues keys for specific functions: a key for the vector y, applied to an encryption of x, yields ⟨x, y⟩ and nothing
-else about x. That is enough for weighted sums, statistics or a linear classifier over data the computing party never
-sees; quadratic FE extends it to degree-2 polynomials such as xᵀFy, and a function-hiding scheme also hides y, so
-neither side learns the other's vector. The inner-product schemes here are secret-key (`enc` takes the master key),
-the quadratic schemes public-key, and all rely on bilinear pairings, hence pairing-friendly curves such as BLS12-381.
+The holder of the master key issues keys for specific functions: a key for the vector y, applied to an encryption of
+x, yields only ⟨x, y⟩. That is enough for weighted sums, statistics or a linear classifier over data the computing
+party never sees; quadratic FE extends it to degree-2 polynomials such as xᵀFy, and a function-hiding scheme also
+hides y, so neither side learns the other's vector. The inner-product schemes here are secret-key (`enc` takes the
+master key) and the quadratic schemes public-key.
 
 ## Highlights
 
@@ -57,6 +56,9 @@ Inner-product FE, where a key for y decrypts a ciphertext of x to ⟨x, y⟩:
 | Kim, Kim and Seo | `PFE/ipfe_kks.hpp` | full | SXDH | [TCS 2019](https://doi.org/10.1016/j.tcs.2019.03.016) |
 | Acharya et al. | `PFE/ipfe_opt.hpp` | full | generic group model | [CiC 2025](https://doi.org/10.62056/abe0zo-3y) |
 
+Kim et al. needs n ≥ 2, since at n = 1 anyone can search for a small x without a key, and its keys and ciphertexts
+show whether their vector is all zero.
+
 Quadratic FE, where a key for a matrix F decrypts a ciphertext of (x, y) to xᵀFy and anyone with the public key can
 encrypt:
 
@@ -68,6 +70,9 @@ encrypt:
 Every scheme has `setup`, `keygen`, `enc`, `prepare` and `dec`. `dec` returns `std::nullopt` when the result falls
 outside the searched range. Bishop et al. and Kim et al. take the range directly; the others share one
 `rbp::DlogTable` across decryptions.
+
+The security proofs assume an asymmetric (type 3) pairing, so on the symmetric SS1536 the schemes run but none of
+the proofs apply (SXDH is false there).
 
 ## Build and test
 
@@ -84,10 +89,6 @@ ctest --test-dir build --output-on-failure
 example.
 
 ## The PFE family
-
-LibPFE, GoPFE, RustPFE and CudaPFE implement the same eight inner-product and quadratic functional encryption
-schemes. LibPFE, GoPFE and RustPFE share test cases and benchmark inputs, and CudaPFE batches the schemes on CPUs
-and NVIDIA GPUs.
 
 | Repository | Language | Pairing backend | Role |
 | --- | --- | --- | --- |
